@@ -66,7 +66,7 @@ export const NotesScreen: React.FC = () => {
         <div className="flex flex-col gap-6 w-full pb-24 lg:pb-8">
 
             <div className="flex justify-between items-end px-1 border-b border-border-dark pb-4 item-reveal delay-100">
-                <h2 className="text-xl font-bold text-text-primary-dark tracking-tight">Заметки</h2>
+                
                 <span className="text-[12px] font-mono text-text-secondary-dark px-2 py-1 rounded bg-item-dark border border-border-dark">
           {notes.length} шт
         </span>

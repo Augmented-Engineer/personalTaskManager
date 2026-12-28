@@ -36,21 +36,38 @@ export const AnalyticsScreen: React.FC = () => {
     const tasksData = useMemo(() => {
         const filteredTasks = rawTasks.filter(t => t.dateEpochDay >= startEpoch && t.dateEpochDay <= todayEpoch);
 
+        // Индексируем подзадачи один раз: O(M)
+        const subtasksByTaskId = new Map<number, { total: number; done: number }>();
+        for (let i = 0; i < rawSubtasks.length; i++) {
+            const s = rawSubtasks[i];
+            const entry = subtasksByTaskId.get(s.taskId) || { total: 0, done: 0 };
+            entry.total += 1;
+            if (s.isCompleted) entry.done += 1;
+            subtasksByTaskId.set(s.taskId, entry);
+        }
+
         let totalSteps = 0;
         let doneSteps = 0;
 
+        const dynamicsStartEpoch = activePeriod === 'all' 
+            ? Math.max(0, todayEpoch - 29) 
+            : startEpoch;
+
         const dynamicsMap: Record<number, { total: number; done: number }> = {};
-        for (let i = startEpoch; i <= todayEpoch; i++) {
+        for (let i = dynamicsStartEpoch; i <= todayEpoch; i++) {
             dynamicsMap[i] = { total: 0, done: 0 };
         }
 
         const prioritiesCount = { LOW: 0, MEDIUM: 0, HIGH: 0 };
         const prioritiesDone = { LOW: 0, MEDIUM: 0, HIGH: 0 };
 
-        filteredTasks.forEach(task => {
-            const taskSubs = rawSubtasks.filter(s => s.taskId === task.id);
-            const tSteps = taskSubs.length > 0 ? taskSubs.length : 1;
-            const dSteps = taskSubs.length > 0 ? taskSubs.filter(s => s.isCompleted).length : (task.isCompleted ? 1 : 0);
+        // Быстрый линейный проход по задачам: O(N)
+        for (let i = 0; i < filteredTasks.length; i++) {
+            const task = filteredTasks[i];
+            const subs = task.id !== undefined ? subtasksByTaskId.get(task.id) : undefined;
+
+            const tSteps = subs ? subs.total : 1;
+            const dSteps = subs ? subs.done : (task.isCompleted ? 1 : 0);
 
             totalSteps += tSteps;
             doneSteps += dSteps;
@@ -60,9 +77,11 @@ export const AnalyticsScreen: React.FC = () => {
                 dynamicsMap[task.dateEpochDay].done += dSteps;
             }
 
-            prioritiesCount[task.priority] += tSteps;
-            prioritiesDone[task.priority] += dSteps;
-        });
+            if (prioritiesCount[task.priority] !== undefined) {
+                prioritiesCount[task.priority] += tSteps;
+                prioritiesDone[task.priority] += dSteps;
+            }
+        }
 
         const efficiency = totalSteps > 0 ? Math.round((doneSteps / totalSteps) * 100) : 0;
 
@@ -74,7 +93,7 @@ export const AnalyticsScreen: React.FC = () => {
         });
 
         return { totalSteps, doneSteps, efficiency, dynamics, prioritiesCount, prioritiesDone };
-    }, [rawTasks, rawSubtasks, startEpoch, todayEpoch]);
+    }, [rawTasks, rawSubtasks, startEpoch, todayEpoch, activePeriod]);
 
 
     // --- ДАННЫЕ: ФИНАНСЫ ---

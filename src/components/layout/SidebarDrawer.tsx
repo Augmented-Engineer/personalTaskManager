@@ -60,7 +60,7 @@ export const SidebarDrawer: React.FC<SidebarDrawerProps> = ({
                 </div>
                 {!isCollapsed && (
                     <div className="flex flex-col whitespace-nowrap overflow-hidden">
-                      <span className="text-[18px] font-black text-text-primary-dark tracking-tight">Планировщик</span>
+                        <span className="text-[18px] font-black text-text-primary-dark tracking-tight">tasksweb</span>
                     </div>
                 )}
               </div>

@@ -1,32 +1,112 @@
-# React + TypeScript + Vite
+# TasksWeb
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+TasksWeb — локальное веб-приложение для управления задачами, расписанием, заметками и личными финансами.
 
-Currently, two official plugins are available:
+Приложение объединяет планирование дня, календарь, финансовый учёт, долги и аналитику в одном адаптивном интерфейсе.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- задачи на сегодня и планирование по датам;
+- приоритеты, время выполнения и подзадачи;
+- редактирование, удаление и перенос задач;
+- недельный календарь;
+- заметки;
+- учёт счетов и балансов;
+- финансовые операции;
+- бюджеты и категории;
+- управление долгами;
+- аналитика задач и финансов;
+- импорт и экспорт резервных копий;
+- светлая и тёмная тема;
+- адаптивная навигация для desktop, tablet и mobile;
+- локальное хранение данных без обязательного backend-сервера.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технологии
 
-## Expanding the Oxlint configuration
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- Dexie и IndexedDB
+- dexie-react-hooks
+- Lucide React
+- Oxlint
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Требования
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+- Node.js 20 или новее;
+- npm.
+
+## Установка
+
+Клонируйте репозиторий и установите зависимости:
+
+```bash
+git clone <URL_РЕПОЗИТОРИЯ>
+cd tasksWeb
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Запуск в режиме разработки
+
+```bash
+npm run dev
+```
+
+После запуска откройте адрес, который покажет Vite, обычно:
+
+```text
+http://localhost:5173
+```
+
+## Production-сборка
+
+Проверка типов и сборка production-версии:
+
+```bash
+npm run build
+```
+
+Локальный просмотр production-сборки:
+
+```bash
+npm run preview
+```
+
+Результат сборки создаётся в папке `dist/`. Она генерируется автоматически и игнорируется Git.
+
+## Проверка кода
+
+Для запуска Oxlint:
+
+```bash
+npm run lint
+```
+
+## Хранение данных
+
+Приложение использует IndexedDB через Dexie. Задачи, подзадачи, заметки, счета, операции, бюджеты и другие данные сохраняются локально в браузере.
+
+Сохранённые данные доступны только в текущем браузере и на текущем устройстве. Для переноса данных между браузерами или устройствами используйте встроенные функции импорта и экспорта резервной копии.
+
+## Структура проекта
+
+```text
+src/
+├── components/       # Общие UI-компоненты, календарь, задачи и финансы
+├── context/          # Контексты приложения, включая тему
+├── db/               # Dexie/IndexedDB и резервное копирование
+├── hooks/            # Пользовательские React hooks
+├── screens/          # Основные экраны приложения
+├── types/            # TypeScript-типы задач и финансов
+├── utils/            # Работа с датами и вспомогательные функции
+├── App.tsx           # Корневой компонент приложения
+├── index.css         # Глобальные стили
+└── main.tsx          # Точка входа
+```
+
+## Лицензия
+
+Проект распространяется по лицензии MIT. Вы можете свободно скачивать, использовать, изменять и распространять проект при сохранении текста лицензии и уведомления об авторских правах.
+
+Полный текст лицензии находится в файле `LICENSE`.

@@ -14,6 +14,20 @@ import { useTheme } from './hooks/useTheme';
 import { ColorPickerModal } from './components/ui/ColorPickerModal';
 
 export const App: React.FC = () => {
+    // Автоскролл к активному инпуту при открытии мобильной клавиатуры
+    React.useEffect(() => {
+        const handleFocusIn = (e: FocusEvent) => {
+            const target = e.target as HTMLElement;
+            if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) {
+                setTimeout(() => {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 300);
+            }
+        };
+        window.addEventListener('focusin', handleFocusIn);
+        return () => window.removeEventListener('focusin', handleFocusIn);
+    }, []);
+
   const getInitialScreen = (): ScreenType => {
     const hash = window.location.hash.replace('#', '') as ScreenType;
     const validScreens: ScreenType[] = ['today', 'tasks', 'notes', 'finances', 'operations', 'debts', 'analytics'];
